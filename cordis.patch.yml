@@ -1,0 +1,28 @@
+# The sandbox row is replaced with the Apptainer-capable bwrap runner shipped in
+# this package; remove any older manual sandbox override from the profile patch
+# so it does not take precedence over this bundle.
+- id: sandbox
+  config:
+    runnerCommand:
+      - !!js process.execPath
+      - !!js ctx.profileContext.dir + '/node_modules/dsh-sloppy-runner/runner.mjs'
+    runnerFailureSignatures:
+      - "dsh-gpu-runner:"
+# Automatically enter the workspace's Nix dev shell when a flake.nix is present;
+# falls back to the native shell when no flake/nix is available.
+- insert:
+    - id: nix-dev-shell
+      name: "dsh-sloppy-runner"
+      config:
+        enabled: true
+        mode: env
+        flakeFile: flake.nix
+        maxAncestors: 40
+        captureTimeoutMs: 30000
+        retryMs: 60000
+        ttlMs: 600000
+        injectCacheHome: true
+        cacheDir: .dsh-plugins/.cache/nix
+        promptContext: true
+        prefetch: true
+        nixCommand: nix

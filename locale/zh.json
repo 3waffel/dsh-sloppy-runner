@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Apptainer 沙箱运行器",
+    "description": "通过 bwrap 为 DSH 本地沙箱添加 Apptainer 与 GPU 所需设备节点，让普通 shell 命令可以运行 Apptainer；工作区存在 flake.nix 时自动进入 Nix devShell。需要安装 bwrap、Apptainer，具有 /dev/fuse 和 loop 设备的访问权限，并启用非特权用户命名空间；自动进入 devShell 还需要 Nix。DSH 文件策略保持不变。"
+  }
+}

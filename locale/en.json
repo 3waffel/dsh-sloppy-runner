@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Apptainer sandbox runner",
+    "description": "Runs the Apptainer binary inside DSH's local sandbox by using bwrap with the Apptainer and GPU device nodes, so normal shell commands work. Also activates the workspace Nix dev shell automatically when a flake.nix is present. Requires bwrap, Apptainer, access to /dev/fuse and loop devices, and unprivileged user namespaces; Nix is required for dev-shell activation. The DSH file policy remains in effect."
+  }
+}
